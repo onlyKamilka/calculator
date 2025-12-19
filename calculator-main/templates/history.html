@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>История вычислений</h2>
+  <form method="post">
+    {% csrf_token %}
+    <button name="action" value="clear" type="submit">Очистить историю</button>
+  </form>
+
+  {% if history %}
+    <ul>
+      {% for item in history %}
+        <li>
+          {{ item.number1 }}
+          {% if item.operation == 'add' %}+{% elif item.operation == 'sub' %}-{% elif item.operation == 'mul' %}×{% elif item.operation == 'div' %}÷{% elif item.operation == 'pow' %}^{% elif item.operation == 'sqrt' %}√{% else %}{{ item.operation }}{% endif %}
+          {{ item.number2 }} = {{ item.result }}
+          <br><small>{{ item.timestamp }}</small>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>История пуста.</p>
+  {% endif %}
+
+{% endblock %}

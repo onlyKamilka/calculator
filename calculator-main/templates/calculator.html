@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  {% if form.errors %}
+    <div class="result" style="color:#900"><strong>Ошибки в форме:</strong>
+      <ul>
+        {% for field in form %}
+          {% for error in field.errors %}
+            <li>{{ field.label }}: {{ error }}</li>
+          {% endfor %}
+        {% endfor %}
+        {% for error in form.non_field_errors %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form method="post" action="{% url 'calculator:calculate' %}">
+    {% csrf_token %}
+    <div>
+      {{ form.number1.label_tag }}<br>
+      {{ form.number1 }}
+    </div>
+    <div>
+      {{ form.number2.label_tag }}<br>
+      {{ form.number2 }}
+    </div>
+    <div>
+      {{ form.operation.label_tag }}<br>
+      {{ form.operation }}
+    </div>
+    <div style="margin-top:1rem">
+      <button type="submit">Вычислить</button>
+    </div>
+  </form>
+
+  {% if result is not None %}
+    <div class="result"><strong>Результат:</strong> {{ result }}</div>
+  {% endif %}
+
+  {% if error %}
+    <div class="result" style="color: #900"><strong>Ошибка:</strong> {{ error }}</div>
+  {% endif %}
+
+{% endblock %}

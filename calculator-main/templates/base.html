@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Калькулятор</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 2rem; }
+      .container { max-width: 520px; margin: 0 auto; }
+      .card { padding: 1rem; border: 1px solid #ddd; border-radius: 6px; }
+      .result { margin-top: 1rem; padding: 0.5rem; background: #f7f7f7; border-radius: 4px; }
+      label { display:block; margin-top:0.5rem }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Калькулятор</h1>
+      <nav style="margin-bottom:1rem">
+        <a href="/calculator/">Калькулятор</a> | <a href="/calculator/history/">История</a>
+      </nav>
+      <div class="card">
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+  </body>
+</html>
